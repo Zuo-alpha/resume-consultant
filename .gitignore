@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local test / development scratch
+.test-tmp/
+.regression-tmp/
+.pytest_cache/
+
+# Private resume data and generated files
+private/
+*.local.json
+*.docx
+*.pdf
+
+# Local build output
+build/
+dist/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "updated_at": null,
+  "current_stage": 1,
+  "status": "awaiting_identity",
+  "identity": null,
+  "active_jd": null,
+  "deferred_jds": [],
+  "source_policy": {
+    "legacy_materials": "unused_until_user_opts_in",
+    "clean_room": false
+  },
+  "template_version": null,
+  "master_version": null,
+  "artifacts": {},
+  "confirmations": [],
+  "open_gaps": []
+}

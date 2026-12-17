@@ -1,0 +1,10 @@
+{
+  "_usage": "复制到私有工作区后填入真实值；不要把这些字段写回 Skill 目录。",
+  "profile": "standard",
+  "author": "<候选人姓名，或留空>",
+  "last_modified_by": "<同 author，或留空>",
+  "title": "<姓名>-<目标岗位>",
+  "subject": "<目标岗位>",
+  "photo": null,
+  "photo_width_cm": 2.55
+}
