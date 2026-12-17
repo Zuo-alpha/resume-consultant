@@ -60,9 +60,9 @@ class SkillStructureTests(unittest.TestCase):
         self.assertEqual(meta.get("name"), "resume-consultant")
         self.assertRegex(meta["name"], r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
         self.assertGreater(len(meta["description"]), 30)
-        for token in ("通用简历底稿", "JD", "评审", "反馈"):
+        for token in ("简历", "模板", "招聘要求", "评审", "反馈"):
             self.assertIn(token, meta["description"])
-        self.assertIn("加载后的第一问：用户身份", body)
+        self.assertIn("加载后的开场：先说流程，再问第一个问题", body)
         self.assertIn("不要默认“毕业三年内、单一雇主”", body)
         self.assertNotIn("本方法默认面向", body)
         for number in range(1, 7):
@@ -70,13 +70,18 @@ class SkillStructureTests(unittest.TestCase):
         for phrase in (
             "确认、修改，还是补信息",
             "另起",
-            "不进入 Skill",
-            "多视角",
+            "真实资料不进 Skill",
+            "不同角度检查",
             "阶段 6",
-            "新素材必须更新底稿/素材库",
-            "同步更新底稿/素材库并升版",
+            "新的已确认素材",
+            "同步更新完整资料并升到新版本",
+            "内部称“双轨制”",
         ):
             self.assertIn(phrase, body)
+        opening = body.split("## 加载后的开场", 1)[1].split("## 和用户说话", 1)[0]
+        self.assertIn("我会分六步帮你把简历做好", opening)
+        self.assertEqual(opening.count("？"), 1)
+        self.assertIn("先问你第一个问题", opening)
 
     def test_referenced_local_resources_exist(self) -> None:
         text = SKILL.read_text(encoding="utf-8")
@@ -85,6 +90,7 @@ class SkillStructureTests(unittest.TestCase):
             "references/jd-tailoring.md",
             "references/review-and-feedback.md",
             "references/output-and-preflight.md",
+            "references/plain-language-guide.md",
             "assets/resume-template-v1.0.md",
             "assets/jd-matching-analysis-template.md",
             "assets/workspace-seed/state.example.json",
@@ -152,6 +158,16 @@ class SkillStructureTests(unittest.TestCase):
             "约面只是流程正向信号",
         ):
             self.assertIn(phrase, analysis)
+
+    def test_plain_language_newcomer_guide(self) -> None:
+        guide = (ROOT / "references" / "plain-language-guide.md").read_text(encoding="utf-8")
+        self.assertIn("新手引导与日常用词指南", guide)
+        self.assertIn("我会分六步帮你把简历做好", guide)
+        self.assertIn("身份必须是第一个问题", guide)
+        for phrase in ("确认门", "硬门槛", "核心职责", "证据映射", "多视角", "校准", "ATS（招聘系统）"):
+            self.assertIn(phrase, guide)
+        self.assertIn("不建议说：“硬门槛阻断", guide)
+        self.assertIn("直接说结论，再给下一步", guide)
 
 
 class ToolingTests(unittest.TestCase):
